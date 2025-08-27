@@ -32,13 +32,12 @@ std::string api_request(std::string url) {
     return "";
 }
 
-std::string declOfNum(int n, const std::string textForms[3]) {
+std::string declOfNum(int n, const std::string textForms[2]) {
     n = std::abs(n) % 100;
     int n1 = n % 10;
-    if (n > 10 && n < 20) return textForms[2];
     if (n1 > 1 && n1 < 5) return textForms[1];
     if (n1 == 1) return textForms[0];
-    return textForms[2];
+    return textForms[1];
 }
 
 std::vector<std::string> split(const std::string& s, const std::string& delimiter) {
@@ -57,19 +56,22 @@ std::vector<std::string> split(const std::string& s, const std::string& delimite
 }
 
 
-std::string wakatime() {
+int wakatime_int() {
     std::string wakatime_response = api_request(
-        "https://wakatime.com/api/v1/users/hoprik/all_time_since_today?api_key=waka_cc22aae1-2609-4805-a069-1052f1bdf65b");
+    "https://wakatime.com/api/v1/users/hoprik/all_time_since_today?api_key=waka_cc22aae1-2609-4805-a069-1052f1bdf65b");
 
     nlohmann::json wakatime_json = nlohmann::json::parse(wakatime_response);
     std::string time_codding = wakatime_json["data"]["text"];
 
-    // удалить запятую
     time_codding.erase(std::remove(time_codding.begin(), time_codding.end(), ','), time_codding.end());
 
-    int hours = std::stoi(split(time_codding, "hrs")[0]);
+    return std::stoi(split(time_codding, "hrs")[0]);
+}
 
-    std::string hourForms[3] = {"час", "часа", "часов"};
+std::string wakatime() {
+    int hours = wakatime_int();
+
+    std::string hourForms[2] = {"часа", "часов"};
 
     std::string result = "Пишу код > " + std::to_string(hours) + " " + declOfNum(hours, hourForms);
 

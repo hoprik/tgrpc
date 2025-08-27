@@ -6,7 +6,7 @@
 #define TGRPC_INTERFACE_API_H
 
 std::string spotify();
-
+int wakatime_int();
 std::string wakatime();
 
-#endif //TGRPC_INTERFACE_API_H
+#endif
